@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3a67">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bureau YCL">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Bureau YCL">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon-120.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+
+
+<title>Fichier-ycl · Bureau</title>
+<style>
+:root{--navy:#0b3a67;--blue:#1d4ed8;--blue2:#0369a1;--bg:#f4f7fb;--card:#fff;--line:#dbe4ef;--text:#0f172a;--muted:#5b6b7f}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.top{background:linear-gradient(120deg,var(--navy),#075985);color:#fff;padding:16px 14px}
+.wrap{max-width:980px;margin:auto}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:22px}
+h1{margin:0;font-size:17px;white-space:nowrap}.by-azzura{display:inline-block;margin-left:8px;font-style:italic;font-weight:500;font-size:.72em;color:#7dd3fc;letter-spacing:.02em}
+.sub{margin:2px 0 0;font-size:12px;font-style:italic;color:#7dd3fc}
+.steps{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.step{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 9px;font-size:11px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.step.active{background:#fff;color:var(--navy);border-color:#fff}
+main{max-width:980px;margin:auto;padding:16px 16px 40px}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+h2,h3{margin:0 0 6px;color:var(--navy)}.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
+textarea{min-height:80px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:999px;padding:10px 14px;font-size:13px;font-weight:800;cursor:pointer}
+.primary{background:var(--blue);color:#fff}.ghost{background:#eef4fb;color:var(--blue2);border:1px solid var(--line)}
+.danger{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
+.notice{background:#eef6ff;border:1px solid #cfe3f7;color:#0b3a67;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.badge{display:inline-block;background:#e0f2fe;color:#075985;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#e2e8f0}
+.member{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.meta{color:var(--muted);font-size:12px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;display:none;z-index:60}
+.empty{color:var(--muted);font-size:14px;padding:14px 0}
+.pay-toggle{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;cursor:pointer;user-select:none}
+.pay-toggle input{width:18px;height:18px;accent-color:#15803d}
+.pay-toggle.on{background:#dcfce7;border-color:#15803d;color:#14532d}
+.pay-toggle.off{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.state{font-weight:700}
+.state.ok{color:#15803d}
+.state.no{color:#dc2626}
+.status-card{background:linear-gradient(180deg,#fff,#f8fafc)}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+.status-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.status-title{font-weight:700;margin-bottom:8px}
+.status-choice{display:flex;gap:8px;flex-wrap:wrap}
+.status-row{align-items:center;gap:12px}
+.status-main{min-width:0}
+.status-toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:700;cursor:pointer;user-select:none}
+.status-toggle input{width:18px;height:18px;accent-color:#15803d}
+.status-toggle.on,.status-toggle:has(input[value="Payée"]:checked){background:#dcfce7;border-color:#15803d;color:#14532d}
+.status-toggle.off,.status-toggle:has(input[value="Non payée"]:checked){background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.status-icon{font-size:16px}
+.row-ok{border-left:5px solid #15803d}
+.row-no{border-left:5px solid #dc2626}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
+.legend-item{padding:7px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.legend-item.ok{background:#dcfce7;color:#14532d;border:1px solid #15803d}
+.legend-item.no{background:#fee2e2;color:#7f1d1d;border:1px solid #dc2626}
+.status-main strong{font-size:19px;font-weight:800;line-height:1.2}
+.status-main .meta{font-size:13px;margin-top:3px}
+.status-row .status-toggle{padding:5px 8px;font-size:11px;gap:4px;border-radius:999px}
+.status-row .status-toggle input{width:14px;height:14px}
+.status-row .status-icon{font-size:12px}
+.status-row .status-text{font-size:11px}
+
+/* Tablette et ordinateur */
+@media (min-width:900px){.wrap,main{max-width:1180px}#directoryList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<div class="brand"><div class="logo">🛠️</div><div><h1>Fichier-ycl · Bureau <span class="by-azzura">by Azzura</span></h1><p class="sub"><span id="headerMemberCount">0 membre publié · 0 membre en attente</span></p></div></div>
+<div class="steps">
+<button class="step" data-panel="home">🏠 Accueil</button>
+<button class="step" data-panel="import">📥 Importer</button>
+<button class="step" data-panel="export">⬇️ Exporter</button>
+<button class="step" data-panel="create">➕ Créer</button>
+<button class="step" data-panel="members">👥 Membres</button>
+<button class="step" data-panel="messages">✉️ Messages</button>
+<button class="step" data-panel="settings">⚙️ Réglages</button>
+<button class="step" data-panel="licences">🪪 Licences</button>
+<button class="step" data-panel="cotisations">💰 Cotisations</button>
+<button class="step" data-panel="help">❓ Aide</button>
+<button class="step" data-panel="directory">⛵ Trombinoscope</button>
+</div>
+</div></div>
+<main>
+<section id="home" class="panel active">
+<div class="card">
+<h2>🏠 Bureau — Tableau de bord</h2>
+<p class="lead">Bienvenue dans l’espace d’administration de l’annuaire du Yacht Club.</p>
+<div class="grid">
+<div class="card" style="margin:0"><h3 style="margin:0 0 6px">📥 Importer</h3><p class="lead">Importez et vérifiez un fichier JSON envoyé par un membre.</p><button class="btn primary" onclick="next('import')">Importer des fiches</button></div>
+<div class="card" style="margin:0"><h3 style="margin:0 0 6px">⬇️ Exporter</h3><p class="lead">Téléchargez l’annuaire JSON dans Téléchargements, ou faites une sauvegarde du bureau.</p><div class="row" style="margin-top:0"><button class="btn primary" onclick="exportAll(true)">Annuaire JSON</button><button class="btn ghost" onclick="exportSelected(true)">Fiches cochées</button></div></div>
+<div class="card" style="margin:0"><h3 style="margin:0 0 6px">➕ Créer une fiche</h3><p class="lead">Créez directement la fiche d’un membre depuis le bureau.</p><button class="btn primary" onclick="openCreate()">Créer une fiche</button></div>
+<div class="card" style="margin:0"><h3 style="margin:0 0 6px">👥 Membres</h3><p class="lead">Consultez, modifiez, publiez ou masquez les fiches.</p><button class="btn primary" onclick="next('members')">Voir les membres</button></div>
+<div class="card" style="margin:0"><h3 style="margin:0 0 6px">🪪 Licences</h3><p class="lead">Suivez et modifiez rapidement les licences.</p><button class="btn primary" onclick="next('licences')">Voir les licences</button></div>
+<div class="card" style="margin:0"><h3 style="margin:0 0 6px">💰 Cotisations</h3><p class="lead">Suivez et modifiez rapidement les cotisations.</p><button class="btn primary" onclick="next('cotisations')">Voir les cotisations</button></div>
+<div class="card" style="margin:0"><h3 style="margin:0 0 6px">✉️ Messages</h3><p class="lead">Écrivez à un membre ou à plusieurs membres.</p><button class="btn primary" onclick="next('messages')">Voir les messages</button></div>
+<div class="card" style="margin:0"><h3 style="margin:0 0 6px">⛵ Trombinoscope</h3><p class="lead">Consultez l’annuaire publié et vérifiez le résultat.</p><button class="btn primary" onclick="next('directory')">Voir le trombinoscope</button></div>
+</div>
+<div class="notice" style="margin-top:14px"><strong>Rappel :</strong> une fiche n’apparaît dans le trombinoscope qu’après validation et publication par le bureau.</div>
+</div>
+</section>
+<section id="export" class="panel">
+<div class="card">
+<h2>⬇️ Exporter les fiches (JSON)</h2>
+<p class="lead">Enregistrez les fiches au format JSON dans le dossier Téléchargements de votre appareil.</p>
+<div class="grid">
+<div class="card" style="margin:0"><h3 style="margin:0 0 6px">Toutes les fiches (Annuaire JSON)</h3><p class="lead">Fichier JSON à transmettre aux membres. Il ne contient ni cotisations, ni licences, ni ce que les membres n’ont pas voulu montrer.</p><div class="row" style="margin-top:0"><button class="btn primary" onclick="exportAll(true)">⬇️ Télécharger l’annuaire (.json)</button><button class="btn ghost" onclick="mailAnnuaire()">✉️ Préparer l’e-mail</button></div></div>
+<div class="card" style="margin:0"><h3 style="margin:0 0 6px">Sauvegarde complète (privée)</h3><p class="lead">Toutes les données du bureau au format JSON, cotisations et licences comprises. À garder pour le bureau, ne pas partager.</p><div class="row" style="margin-top:0"><button class="btn ghost" onclick="exportBackup(true)">⬇️ Télécharger la sauvegarde (.json)</button></div></div>
+<div class="card" style="margin:0"><h3 style="margin:0 0 6px">Fiches cochées</h3><p class="lead">Cochez d’abord les fiches dans « 👥 Membres », puis téléchargez uniquement celles-ci au format JSON.</p><div class="row" style="margin-top:0"><button class="btn ghost" onclick="exportSelected(true)">⬇️ Télécharger la sélection (.json)</button></div></div>
+</div>
+<div class="row"><button class="btn ghost" onclick="next('home')">← Retour à l’accueil</button></div>
+</div>
+</section>
+<section id="import" class="panel">
+<div class="card">
+<h2>Importer les fiches des membres (.json)</h2>
+<p class="lead">Sélectionnez un ou plusieurs fichiers JSON (par exemple dans le dossier Téléchargements), vérifiez les informations, puis validez-les.</p>
+<div class="notice">Les fichiers d’exportation et d’importation utilisent le format standard <strong>.json</strong>.</div>
+<div class="row" style="margin-top:0;align-items:center"><button type="button" class="btn ghost" onclick="$('jsonFile').click()">📂 Choisir un fichier .json</button><span id="jsonName" class="meta">Aucun fichier choisi.</span></div>
+<input type="file" id="jsonFile" multiple accept=".json,application/json" style="display:none" onchange="fileChosen()">
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:var(--navy)">Alternative : coller un contenu JSON</summary>
+<p class="lead" style="margin-top:8px">Ouvrez le fichier JSON avec un éditeur de texte, copiez tout son contenu, puis collez-le ici.</p>
+<textarea id="pasteJson" placeholder="Collez ici le contenu JSON…"></textarea>
+<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" onclick="readPasted()">📋 Lire le JSON collé</button></div></details>
+<div id="importPreview" style="margin-top:14px"></div>
+<div class="row">
+<button class="btn primary" onclick="readFile()">📖 Relire le fichier</button>
+<button class="btn primary" onclick="validateMember('published')">✅ Valider et publier</button>
+<button class="btn ghost" onclick="validateMember('pending')">⏳ Enregistrer en attente</button>
+<button class="btn danger" onclick="rejectMember()">❌ Refuser</button>
+</div>
+</div>
+</section>
+<section id="create" class="panel">
+<div class="card">
+<h2>➕ Créer ou modifier une fiche membre</h2>
+<p class="lead">Le bureau peut créer ou compléter directement une fiche, puis la valider et la publier.</p>
+<div class="grid">
+<div><label>Prénom</label><input id="c_firstName"></div>
+<div><label>Nom</label><input id="c_lastName"></div>
+<div><label>Téléphone</label><input id="c_phone"></div>
+<div><label>E-mail</label><input id="c_email"></div>
+<div><label>Bateau</label><input id="c_boat"></div>
+<div><label>Port d’attache</label><input id="c_harbor"></div>
+</div>
+<label style="margin-top:12px">Photo</label>
+<input type="file" id="c_photoFile" accept="image/*" onchange="loadCreatePhoto(event)">
+<div style="margin-top:8px;display:flex;align-items:center;gap:10px"><img id="c_photoPreview" class="avatar" style="display:none"><button type="button" class="btn ghost" onclick="document.getElementById('c_photoFile').click()">📷 Choisir une photo</button><button type="button" class="btn ghost" onclick="removeCreatePhoto()">Retirer</button></div>
+<input type="hidden" id="c_photo">
+<label style="margin-top:12px">Présentation</label><textarea id="c_bio"></textarea>
+<div class="notice" style="margin-top:12px">Choisissez les informations qui pourront apparaître dans le trombinoscope.</div>
+<div class="grid">
+<div class="check"><input type="checkbox" id="c_showPhoto" checked><label for="c_showPhoto">Afficher ma photo</label></div>
+<div class="check"><input type="checkbox" id="c_showPhone"><label for="c_showPhone">Afficher mon téléphone</label></div>
+<div class="check"><input type="checkbox" id="c_showEmail"><label for="c_showEmail">Afficher mon e-mail</label></div>
+<div class="check"><input type="checkbox" id="c_showBoat"><label for="c_showBoat">Afficher mon bateau</label></div>
+<div class="check"><input type="checkbox" id="c_showHarbor"><label for="c_showHarbor">Afficher mon port d’attache</label></div>
+</div>
+<div class="card status-card" style="margin-top:14px">
+<h3>💰 Cotisation et licence</h3>
+<p class="lead">Choisissez l’état pour cette année. Vert = payé, rouge = non payé.</p>
+<div class="status-grid">
+<div class="status-box">
+<div class="status-title">💰 Cotisation</div>
+<div class="status-choice">
+<label class="status-toggle"><input type="radio" name="cotisation" value="Payée"><span class="status-icon">✅</span><span class="status-text">Payée</span></label>
+<label class="status-toggle"><input type="radio" name="cotisation" value="Non payée"><span class="status-icon">❌</span><span class="status-text">Non payée</span></label>
+</div>
+</div>
+<div class="status-box">
+<div class="status-title">🪪 Licence</div>
+<div class="status-choice">
+<label class="status-toggle"><input type="radio" name="licence" value="Payée"><span class="status-icon">✅</span><span class="status-text">Payée</span></label>
+<label class="status-toggle"><input type="radio" name="licence" value="Non payée"><span class="status-icon">❌</span><span class="status-text">Non payée</span></label>
+</div>
+</div>
+<div class="status-box">
+<div class="status-title">📅 Année</div>
+<select id="c_year"></select>
+</div>
+</div>
+</div>
+<div class="row">
+<button type="button" class="btn primary" id="createSaveBtn">💾 Enregistrer</button>
+<button type="button" class="btn ghost" id="createDraftBtn" onclick="saveCreateDraft()">📝 Enregistrer en brouillon</button>
+<button type="button" class="btn primary" id="validateBtn">✅ Valider et publier</button>
+<button type="button" class="btn ghost" id="backMembersBtn">← Retour aux membres</button>
+</div>
+</div>
+</section>
+<section id="members" class="panel">
+<div class="card">
+<h2>Membres en attente et publiés</h2>
+<p class="lead">Fiches importées, en attente de validation ou déjà publiées (tri alphabétique automatique).</p>
+<div class="notice" style="margin-bottom:12px">
+<div><strong>Compteur :</strong> <span id="membersCountDetail" style="font-weight:800"></span> · <span class="storage-meter"></span></div>
+<div class="meta" style="margin-top:4px;color:#0b3a67">Photos réduites automatiquement · Sans limite de fiches · Filtrez par statut ou cherchez par nom, prénom ou bateau, cochez, puis exportez la sélection.</div>
+</div>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Rechercher (nom, prénom, bateau…)</label><input id="memberSearch" placeholder="🔍 Nom, prénom, bateau…" oninput="renderMembers()"></div>
+<div><label>Filtrer par statut</label><select id="memberStatusFilter" onchange="renderMembers()"><option value="">Toutes les fiches</option><option value="published">Publié</option><option value="pending">En attente de publication</option></select></div>
+</div>
+<div class="row" style="margin-top:0;margin-bottom:10px;align-items:center">
+<button type="button" class="btn ghost" onclick="selectVisibleMembers(true)">☑️ Cocher les fiches affichées</button>
+<button type="button" class="btn ghost" onclick="clearSelectedMembers()">⬜ Tout décocher</button>
+<span id="selectedCount" class="badge">0 cochée</span>
+</div>
+<div id="membersList"></div><div class="row"><button class="btn primary" onclick="mailSelected()">Écrire aux membres cochés</button></div><p class="lead">Pour un e-mail groupé, les adresses sont placées en copie cachée. Vérifiez le brouillon avant l’envoi.</p>
+<div class="row"><button class="btn primary" onclick="exportSelected(true)">⬇️ Exporter la sélection (.json)</button><button class="btn ghost" onclick="exportAll(true)">⬇️ Annuaire (.json)</button><button class="btn ghost" onclick="mailAnnuaire()">✉️ Annuaire par e-mail</button><button class="btn ghost" onclick="exportBackup(true)">💾 Sauvegarde (.json)</button><button class="btn danger" onclick="clearAll()">🗑️ Tout effacer</button></div>
+</div>
+</section>
+<section id="directory" class="panel">
+<div class="card">
+<h2>⛵ Trombinoscope</h2><p class="lead">Membres validés et publiés.</p>
+<input id="search" placeholder="🔍 Rechercher un membre…" oninput="renderDirectory()">
+<div id="directoryList"></div>
+</div>
+</section>
+<section id="messages" class="panel">
+<div class="card">
+<h2>✉️ Messages</h2>
+<p class="lead">Écrivez à un membre ou à plusieurs membres sélectionnés.</p>
+<div class="notice">Les messages sont préparés dans votre application Mail ou Messages. Vous pouvez vérifier le destinataire et le texte avant l’envoi.</div>
+<div class="grid">
+<div><label>Message individuel</label><select id="msgMember" onchange="renderMsgPreview()"></select></div>
+</div>
+<div class="row">
+<button class="btn primary" onclick="contactSelected('mail')">✉️ Écrire un e-mail</button>
+<button class="btn ghost" onclick="contactSelected('sms')">💬 Envoyer un SMS</button>
+<button class="btn ghost" onclick="contactSelected('tel')">📞 Appeler</button>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>Message groupé</h3>
+<p class="lead">Cochez les membres dans « 👥 Membres », puis revenez ici pour préparer un e-mail groupé.</p>
+<div class="row"><button class="btn primary" onclick="mailSelected()">✉️ Écrire aux membres cochés</button></div>
+</div>
+<div class="row"><button class="btn ghost" onclick="next('home')">← Retour à l’accueil</button></div>
+</div>
+</section>
+<section id="licences" class="panel">
+<div class="card status-card">
+<h2>🪪 Licences</h2>
+<p class="lead">Choisissez une année, puis touchez le bouton d’état pour indiquer si la licence est payée ou non payée.</p>
+<div class="legend"><span class="legend-item ok">✅ Payée</span><span class="legend-item no">❌ Non payée</span></div>
+<div class="grid"><div><label>Année</label><select id="licenceYear" onchange="renderLicences()"></select></div></div>
+<div class="row"><button class="btn danger" onclick="filterLicences('Non payée')">❌ Impayés uniquement</button><button class="btn ghost" onclick="filterLicences('Payée')">✅ Payés</button><button class="btn ghost" onclick="filterLicences('')">Tous</button></div>
+<div id="licenceList" style="margin-top:14px"></div>
+<div class="row"><button class="btn ghost" onclick="next('home')">← Retour à l’accueil</button></div>
+</div>
+</section>
+<section id="cotisations" class="panel">
+<div class="card status-card">
+<h2>💰 Cotisations</h2>
+<p class="lead">Choisissez une année, puis touchez le bouton d’état pour indiquer si la cotisation est payée ou non payée.</p>
+<div class="legend"><span class="legend-item ok">✅ Payée</span><span class="legend-item no">❌ Non payée</span></div>
+<div class="grid"><div><label>Année</label><select id="cotisationYear" onchange="renderCotisations()"></select></div></div>
+<div class="row"><button class="btn danger" onclick="filterCotisations('Non payée')">❌ Impayés uniquement</button><button class="btn ghost" onclick="filterCotisations('Payée')">✅ Payés</button><button class="btn ghost" onclick="filterCotisations('')">Tous</button></div>
+<div id="cotisationList" style="margin-top:14px"></div>
+<div class="row"><button class="btn ghost" onclick="next('home')">← Retour à l’accueil</button></div>
+</div>
+</section>
+<section id="settings" class="panel">
+<div class="card">
+<h2>⚙️ Réglages</h2>
+<p class="lead">Ajoutez les années pour les cotisations et licences à venir.</p>
+<div class="grid">
+<div><label>Nouvelle année</label><input id="newYear" placeholder="Exemple : 2027"></div>
+</div>
+<div class="row"><button class="btn primary" onclick="addYear()">➕ Ajouter l’année</button></div>
+<div id="yearsList" style="margin-top:14px"></div>
+<div class="row"><button class="btn ghost" onclick="next('home')">← Retour à l’accueil</button></div>
+</div>
+</section>
+<section id="help" class="panel">
+<div class="card">
+<h2>❓ Aide — Bureau</h2>
+<ol style="padding-left:20px;line-height:1.9;color:#334155;font-size:15px">
+<li>Enregistrez le fichier <strong>.json</strong> reçu dans le dossier Téléchargements de votre appareil.</li>
+<li>Dans « 📥 Importer », choisissez le ou les fichiers <strong>.json</strong> (plusieurs à la fois possible).</li>
+<li>Cliquez sur « 📖 Relire le fichier » si besoin pour recharger la fiche.</li>
+<li>Vérifiez les informations, la photo et les choix de visibilité.</li>
+<li>Cliquez sur « ✅ Valider et publier » pour ajouter ou mettre à jour la fiche dans le trombinoscope.</li>
+<li>Si la fiche doit être corrigée, cliquez sur « ❌ Refuser ».</li>
+<li>Dans « 👥 Membres », vous pouvez consulter, publier, masquer, modifier ou supprimer une fiche, et exporter la sélection au format <strong>.json</strong>.</li>
+<li>Dans « ⛵ Trombinoscope », vous voyez uniquement les fiches validées et publiées.</li>
+</ol>
+<div class="row"><button class="btn primary" onclick="next('import')">← Retour à l’import</button></div>
+</div>
+</section>
+<section id="member" class="panel">
+<div class="card">
+<div id="memberDetail"></div>
+<div class="row"><button class="btn ghost" onclick="next('directory')">← Retour au trombinoscope</button><button class="btn primary" onclick="editCurrentMember()">✏️ Modifier</button><button class="btn danger" id="delBtn" onclick="deleteCurrentMember()">🗑️ Supprimer</button></div>
+</div>
+</section>
+</main>
+<div id="toast"></div>
+<script>
+const K='ycl_bureau_members';const $=i=>document.getElementById(i);
+const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const safeImgSrc=s=>{const v=String(s||'').trim();return /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(v)||/^https?:\/\//i.test(v)||/^[a-zA-Z0-9_./-]+\.(png|jpe?g|webp|gif)$/i.test(v)?esc(v):''};
+const makeId=()=>'m_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);
+
+let members=JSON.parse(localStorage.getItem(K)||'[]');
+let pending=null;
+let editingId=null;
+let currentMemberId=null;
+
+function ensureIds(){let changed=false;members.forEach(m=>{if(!m.id){m.id=makeId();changed=true}});if(changed)localStorage.setItem(K,JSON.stringify(members))}
+ensureIds();
+
+const toast=t=>{const x=$('toast');x.textContent=t;x.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>x.style.display='none',2600)};
+document.querySelectorAll('.step').forEach(b=>b.onclick=()=>{if(b.dataset.panel==='create')openCreate();else next(b.dataset.panel)});
+function next(id){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');render();window.scrollTo({top:0,behavior:'smooth'})}
+
+const nk=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const memberKey=m=>nk(m.firstName)+'|'+nk(m.lastName);
+function findMemberIndexByKey(p,excludeId){const k=memberKey(p);if(!k||k==='|')return -1;return members.findIndex((m,idx)=>idx!==excludeId&&m.id!==excludeId&&memberKey(m)===k)}
+function findMemberIndexById(id){return members.findIndex(m=>m.id===id)}
+function sortMembers(){members.sort((a,c)=>nk(a.firstName).localeCompare(nk(c.firstName),'fr')||nk(a.lastName).localeCompare(nk(c.lastName),'fr'))}
+sortMembers();
+
+function getStorageSummary(){
+  const raw=localStorage.getItem(K)||'';
+  const bytes=new Blob([raw]).size;
+  const kb=Math.round(bytes/1024);
+  const publishedCount=members.filter(m=>m.status==='published').length;
+  const pendingCount=members.length-publishedCount;
+  return {count:members.length,publishedCount,pendingCount,kb};
+}
+function updateStorageBadges(){
+  const s=getStorageSummary();
+  const pubLbl=`${s.publishedCount} membre${s.publishedCount>1?'s':''} publié${s.publishedCount>1?'s':''}`;
+  const pendLbl=`${s.pendingCount} membre${s.pendingCount>1?'s':''} en attente`;
+  const h=$('headerMemberCount');
+  if(h)h.textContent=`${pubLbl} · ${pendLbl}`;
+  const m=$('membersCountDetail');
+  if(m)m.textContent=`${pubLbl} · ${pendLbl}`;
+  document.querySelectorAll('.storage-meter').forEach(el=>{el.textContent=`Stockage local : ${s.kb} Ko`});
+}
+
+function save(){
+  sortMembers();
+  try{localStorage.setItem(K,JSON.stringify(members));updateStorageBadges()}
+  catch(e){toast('Impossible d’enregistrer : espace de stockage insuffisant. Réduisez la taille de la photo ou supprimez d’anciennes fiches.');throw e}
+}
+
+function normalizeImportedItem(x){
+  if(!x||typeof x!=='object')return null;
+  const srcObj=(x.fiche&&typeof x.fiche==='object')?x.fiche:x;
+  const firstName=String(srcObj.firstName||'').trim();
+  const lastName=String(srcObj.lastName||'').trim();
+  if(!firstName&&!lastName)return null;
+  return Object.assign({},srcObj,{
+    id:srcObj.id||makeId(),
+    firstName,
+    lastName,
+    phone:String(srcObj.phone||'').trim(),
+    email:String(srcObj.email||'').trim(),
+    boat:String(srcObj.boat||'').trim(),
+    harbor:String(srcObj.harbor||'').trim(),
+    bio:String(srcObj.bio||'').trim(),
+    visibility:Object.assign({photo:true,phone:false,email:false,boat:false,harbor:false},srcObj.visibility||{})
+  });
+}
+
+function extractItemsFromPayload(parsed){
+  if(Array.isArray(parsed))return parsed;
+  if(parsed&&typeof parsed==='object'){
+    if(Array.isArray(parsed.trombinoscope))return parsed.trombinoscope;
+    if(Array.isArray(parsed.membres))return parsed.membres;
+    if(parsed.fiche&&typeof parsed.fiche==='object')return [parsed.fiche];
+    return [parsed];
+  }
+  return [];
+}
+
+function loadPending(text){
+  try{
+    const parsed=JSON.parse(String(text).replace(/^\uFEFF/,''));
+    const list=extractItemsFromPayload(parsed).map(normalizeImportedItem).filter(Boolean);
+    if(!list.length)throw new Error('empty');
+    if(list.length>1)toast('Le fichier contient '+list.length+' fiches : la première est lue.');
+    normalizePhotoDataUrl(list[0].photo, shrunk => {
+      pending = Object.assign({}, list[0], { photo: shrunk });
+      showPending();
+    });
+  }catch(e){
+    toast('Fichier JSON invalide.');
+  }
+}
+
+function readFile(){
+  const f=$('jsonFile').files[0];
+  if(!f)return toast('Choisissez un fichier JSON.');
+  const r=new FileReader();
+  r.onload=()=>loadPending(r.result);
+  r.readAsText(f);
+}
+
+let queue=[];
+function fileChosen(){
+  const fs=[...$('jsonFile').files];
+  if(!fs.length)return;
+  $('jsonName').textContent=fs.length+' fichier'+(fs.length>1?'s':'')+' choisi'+(fs.length>1?'s':'');
+  queue=[];
+  let n=fs.length;
+  fs.forEach(f=>{
+    const r=new FileReader();
+    const done=()=>{
+      if(--n===0){
+        if(!queue.length){
+          pending=null;
+          $('importPreview').innerHTML='';
+          toast('Aucune fiche valide dans ce choix.');
+        }else{
+          pending=queue.shift();
+          showPending();
+          if(queue.length)toast((queue.length+1)+' fiches à valider, une par une.');
+        }
+      }
+    };
+    r.onload=()=>{
+      try{
+        const p=JSON.parse(String(r.result).replace(/^\uFEFF/,''));
+        const items=extractItemsFromPayload(p).map(normalizeImportedItem).filter(Boolean);
+        if(!items.length){done();return;}
+        let rem=items.length;
+        items.forEach(x=>{
+          normalizePhotoDataUrl(x.photo, shrunk=>{
+            queue.push(Object.assign({},x,{photo:shrunk}));
+            if(--rem===0)done();
+          });
+        });
+      }catch(e){done();}
+    };
+    r.onerror=done;
+    r.readAsText(f);
+  });
+}
+
+function afterDecision(){
+  if(queue.length){
+    pending=queue.shift();
+    showPending();
+    toast(queue.length+' fiche(s) restante(s).');
+    return false;
+  }
+  $('importPreview').innerHTML='';
+  $('jsonFile').value='';
+  $('pasteJson').value='';
+  $('jsonName').textContent='Aucun fichier choisi.';
+  return true;
+}
+
+function readPasted(){
+  const t=$('pasteJson').value.trim();
+  if(!t)return toast('Collez d’abord le contenu JSON.');
+  loadPending(t);
+}
+
+function showPending(){
+  if(!pending)return;
+  normalizePhotoDataUrl(pending.photo, shrunk => {
+    if(!pending)return;
+    pending.photo = shrunk;
+    const c=[pending.phone,pending.email,pending.boat,pending.harbor].filter(Boolean).map(esc).join(' · ');
+    const visList=Object.entries(pending.visibility||{}).filter(([,v])=>v).map(([k])=>esc(k)).join(', ')||'aucune';
+    const existingIdx=findMemberIndexByKey(pending,null);
+    const photoHtml=safeImgSrc(pending.photo)?`<img class="avatar" src="${safeImgSrc(pending.photo)}" alt="">`:'';
+    $('importPreview').innerHTML=`<div class="member">${photoHtml}<div><strong>${esc(pending.firstName)} ${esc(pending.lastName)}</strong><div class="meta">${c}</div><div class="meta">Visibilité : ${visList}</div></div><div style="margin-left:auto"><span class="badge">${existingIdx>=0?'Déjà au fichier : mise à jour':'Nouveau membre'}</span></div></div>`;
+    toast('Fiche lue. Vérifiez puis validez.');
+  });
+}
+
+function validateMember(targetStatus='published'){
+  if(!pending)return toast('Importez d’abord un fichier JSON.');
+  const currentPending = pending;
+  normalizePhotoDataUrl(currentPending.photo, shrunk => {
+    const item = Object.assign({}, currentPending, { photo: shrunk });
+    const i=findMemberIndexByKey(item,null);
+    if(i>=0){
+      const prev=members[i];
+      members[i]=Object.assign({},prev,item,{id:prev.id,status:targetStatus});
+    }else{
+      members.push(Object.assign({},item,{id:item.id||makeId(),status:targetStatus}));
+    }
+    save();
+    pending=null;
+    if(targetStatus==='pending'){
+      toast(i>=0?'Fiche mise à jour et placée en attente.':'Fiche enregistrée en attente de publication.');
+      if(afterDecision())next('members');
+      else render();
+    }else{
+      toast(i>=0?'Fiche mise à jour et publiée.':'Fiche validée et publiée.');
+      if(afterDecision())next('directory');
+      else render();
+    }
+  });
+}
+
+function rejectMember(){
+  if(!pending)return toast('Importez d’abord un fichier JSON.');
+  pending=null;
+  toast('Fiche refusée.');
+  afterDecision();
+}
+
+const selectedMemberIds=new Set();
+function getFilteredMembers(){
+  const q=nk($('memberSearch')?.value||'');
+  const st=$('memberStatusFilter')?.value||'';
+  return members.filter(m=>{
+    if(st && m.status!==st)return false;
+    if(!q)return true;
+    const hay=nk(`${m.firstName||''} ${m.lastName||''} ${m.boat||''} ${m.harbor||''} ${m.email||''} ${m.phone||''}`);
+    return hay.includes(q);
+  });
+}
+function updateSelectedBadge(){
+  const el=$('selectedCount');
+  if(!el)return;
+  const n=selectedMemberIds.size;
+  el.textContent=n+(n>1?' cochées':' cochée');
+}
+function toggleMemberSelection(id,checked){
+  if(checked)selectedMemberIds.add(id);
+  else selectedMemberIds.delete(id);
+  updateSelectedBadge();
+}
+function selectVisibleMembers(checked){
+  getFilteredMembers().forEach(m=>{
+    if(checked)selectedMemberIds.add(m.id);
+    else selectedMemberIds.delete(m.id);
+  });
+  renderMembers();
+}
+function clearSelectedMembers(){
+  selectedMemberIds.clear();
+  renderMembers();
+}
+
+function renderMembers(){
+  const list=getFilteredMembers();
+  $('membersList').innerHTML=list.length?list.map(m=>{
+    const id=esc(m.id);
+    const checked=selectedMemberIds.has(m.id)?'checked':'';
+    const metaLine=[m.phone,m.email,m.boat,m.harbor].filter(Boolean).map(esc).join(' · ');
+    const photoHtml=safeImgSrc(m.photo)?`<img class="avatar" src="${safeImgSrc(m.photo)}" alt="">`:'';
+    return `<div class="member"><input type="checkbox" class="sel" data-id="${id}" ${checked} onchange="toggleMemberSelection('${id}',this.checked)" style="width:18px;height:18px">${photoHtml}<div><strong>${esc(m.firstName)} ${esc(m.lastName)}</strong><div class="meta">${metaLine}</div><div class="meta">${m.status==='published'?'Publié':'En attente de publication'}</div></div><div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap"><button class="btn ghost" onclick="toggleById('${id}')">${m.status==='published'?'Masquer':'Publier'}</button><button class="btn ghost" onclick="editMemberById('${id}')">✏️ Modifier</button><button class="btn danger" onclick="removeMemberById('${id}')">Supprimer</button></div></div>`;
+  }).join(''):'<div class="empty">Aucune fiche correspondante.</div>';
+  updateSelectedBadge();
+}
+
+function publicMember(m){
+  const v=m.visibility||{};
+  return {
+    id:m.id,
+    firstName:m.firstName||'',
+    lastName:m.lastName||'',
+    phone:v.phone?m.phone||'':'',
+    email:v.email?m.email||'':'',
+    boat:v.boat?m.boat||'':'',
+    harbor:(v.harbor||v.boat)?m.harbor||'':'',
+    bio:m.bio||'',
+    photo:v.photo===false?'':m.photo||'',
+    visibility:v
+  };
+}
+
+function downloadJsonFile(name,obj){
+  const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+  const u=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=u;
+  a.download=name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},2500);
+}
+
+function exportSelected(){
+  const ids=[...selectedMemberIds];
+  const rawList=ids.map(id=>members.find(m=>m.id===id)).filter(Boolean);
+  if(!rawList.length)return toast('Cochez au moins une fiche.');
+  const sel=rawList.map(m=>m.status==='published'?publicMember(m):m);
+  downloadJsonFile('annuaire-ycl-selection-'+new Date().toISOString().slice(0,10)+'.json',sel);
+  toast(sel.length+' fiche(s) exportée(s) en JSON.');
+}
+
+function mailAnnuaire(){
+  const list=members.filter(m=>m.status==='published');
+  if(!list.length)return toast('Aucune fiche publiée à envoyer.');
+  const emails=[...new Set(list.map(contactEmail).filter(Boolean))];
+  const name='annuaire-ycl-'+new Date().toISOString().slice(0,10)+'.json';
+  downloadJsonFile(name,list.map(publicMember));
+  const body='Bonjour,\n\nVoici le trombinoscope à jour du Yacht Club au format JSON.\nJe joins le fichier « '+name+' » (enregistré dans vos Téléchargements). Dans l’application, ouvrez « Importer » et sélectionnez ce fichier JSON.\n\nCordialement,\nLe bureau';
+  let url='mailto:?subject='+encodeURIComponent('Annuaire du Yacht Club à jour (.json)')+'&body='+encodeURIComponent(body);
+  if(emails.length){
+    const w=url+'&bcc='+encodeURIComponent(emails.join(','));
+    if(w.length<=1900)url=w;
+    else{
+      try{navigator.clipboard.writeText(emails.join(', '));toast(emails.length+' adresses copiées : collez-les dans « Cci ».')}
+      catch(e){toast('Trop d’adresses : utilisez « Écrire aux membres cochés ».')}
+    }
+  }
+  setTimeout(()=>{location.href=url},700);
+}
+
+function exportBackup(){
+  if(!members.length)return toast('Aucune fiche à sauvegarder.');
+  downloadJsonFile('sauvegarde-bureau-'+new Date().toISOString().slice(0,10)+'.json',members);
+  toast('Sauvegarde JSON téléchargée : gardez-la pour le bureau seulement.');
+}
+
+function toggleById(id){
+  const idx=findMemberIndexById(id);
+  if(idx<0)return;
+  members[idx].status=members[idx].status==='published'?'pending':'published';
+  save();
+  render();
+  toast('Statut modifié.');
+}
+
+function removeMemberById(id){
+  const idx=findMemberIndexById(id);
+  if(idx<0)return;
+  members.splice(idx,1);
+  selectedMemberIds.delete(id);
+  if(currentMemberId===id)currentMemberId=null;
+  save();
+  render();
+  toast('Fiche supprimée.');
+}
+
+function renderDirectory(){
+  const q=($('search')?.value||'').toLowerCase().trim();
+  const list=members.filter(m=>m.status==='published'&&(`${m.firstName||''} ${m.lastName||''} ${m.boat||''} ${m.harbor||''}`.toLowerCase().includes(q)));
+  $('directoryList').innerHTML=list.length?list.map(m=>{
+    const c=[m.visibility?.phone?m.phone:'',m.visibility?.email?m.email:'',m.visibility?.boat?m.boat:'',m.visibility?.harbor?m.harbor:''].filter(Boolean).map(esc).join(' · ');
+    const photoHtml=safeImgSrc(m.photo)?`<img class="avatar" src="${safeImgSrc(m.photo)}" alt="">`:'';
+    return `<div class="member">${photoHtml}<div><strong>${esc(m.firstName)} ${esc(m.lastName)}</strong><div class="meta">${c}</div></div><div style="margin-left:auto;display:flex;gap:6px"><button class="btn ghost" onclick="viewMemberById('${esc(m.id)}')">👁️ Voir</button></div></div>`;
+  }).join(''):'<div class="empty">Aucun membre publié.</div>';
+}
+
+function exportAll(){
+  const list=members.filter(m=>m.status==='published').map(publicMember);
+  if(!list.length)return toast('Aucune fiche publiée à exporter.');
+  downloadJsonFile('annuaire-ycl-'+new Date().toISOString().slice(0,10)+'.json',list);
+  toast('Fichier JSON de l’annuaire téléchargé.');
+}
+
+function clearAll(){
+  if(confirm('Effacer toutes les fiches du bureau ?')){
+    members=[];
+    selectedMemberIds.clear();
+    currentMemberId=null;
+    editingId=null;
+    save();
+    render();
+    toast('Fiches effacées.');
+  }
+}
+
+function normalizePhotoDataUrl(src, cb){
+  const v = String(src || '').trim();
+  if(!v){ cb(''); return; }
+  if(!/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(v) && !/^https?:\/\//i.test(v)){ cb(v); return; }
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    let dim = 240;
+    let q = 0.65;
+    let out = '';
+    for(let step = 0; step < 7; step++){
+      let w = img.width, h = img.height;
+      if(w > h && w > dim){ h = Math.max(1, Math.round(h * dim / w)); w = dim; }
+      else if(h >= w && h > dim){ w = Math.max(1, Math.round(w * dim / h)); h = dim; }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      out = canvas.toDataURL('image/jpeg', q);
+      if(out.length <= 24000) break;
+      dim = Math.max(96, Math.round(dim * 0.78));
+      q = Math.max(0.38, Number((q - 0.08).toFixed(2)));
+    }
+    cb(out);
+  };
+  img.onerror = () => cb(v);
+  img.src = v;
+}
+
+function compressPhotoFile(file,maxDim,quality,cb){
+  const r=new FileReader();
+  r.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+      let dim=Math.min(maxDim||240,240);
+      let q=quality||0.65;
+      let out='';
+      for(let step=0;step<7;step++){
+        let w=img.width,h=img.height;
+        if(w>h&&w>dim){h=Math.max(1,Math.round(h*dim/w));w=dim}
+        else if(h>=w&&h>dim){w=Math.max(1,Math.round(w*dim/h));h=dim}
+        const canvas=document.createElement('canvas');
+        canvas.width=w;canvas.height=h;
+        const ctx=canvas.getContext('2d');
+        ctx.drawImage(img,0,0,w,h);
+        out=canvas.toDataURL('image/jpeg',q);
+        // Réduction automatique de la taille des photos (~24 000 caractères max par photo) pour préserver l'espace local
+        if(out.length<=24000)break;
+        dim=Math.max(96,Math.round(dim*0.78));
+        q=Math.max(0.38,Number((q-0.08).toFixed(2)));
+      }
+      cb(out);
+    };
+    img.src=ev.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+function loadCreatePhoto(e){
+  const f=e.target.files[0];
+  if(!f)return;
+  compressPhotoFile(f,480,0.75,dataUrl=>{
+    $('c_photo').value=dataUrl;
+    const pv=$('c_photoPreview');
+    pv.src=safeImgSrc(dataUrl);
+    pv.style.display='block';
+    toast('Photo ajoutée.');
+  });
+}
+
+function removeCreatePhoto(){$('c_photo').value='';$('c_photoPreview').style.display='none';$('c_photoFile').value='';toast('Photo retirée.')}
+function openCreate(){editingId=null;clearCreateForm();fillYearOptions(String(new Date().getFullYear()));next('create')}
+function validateCurrentMember(){if(editingId!==null){saveEditedMember(true);return}createMember('published')}
+
+function collectCreateForm(statusVal){
+  return {
+    firstName:$('c_firstName').value.trim(),
+    lastName:$('c_lastName').value.trim(),
+    phone:$('c_phone').value.trim(),
+    email:$('c_email').value.trim(),
+    boat:$('c_boat').value.trim(),
+    harbor:$('c_harbor').value.trim(),
+    bio:$('c_bio').value.trim(),
+    photo:$('c_photo').value,
+    visibility:{
+      photo:$('c_showPhoto').checked,
+      phone:$('c_showPhone').checked,
+      email:$('c_showEmail').checked,
+      boat:$('c_showBoat').checked,
+      harbor:$('c_showHarbor').checked
+    },
+    status:statusVal,
+    cotisation:(document.querySelector('input[name=cotisation]:checked')||{}).value||'',
+    licence:(document.querySelector('input[name=licence]:checked')||{}).value||'',
+    year:$('c_year').value
+  };
+}
+
+function createMember(statusVal='published'){
+  const m=collectCreateForm(statusVal);
+  if(!m.firstName&&!m.lastName)return toast('Indiquez au moins le prénom ou le nom.');
+  if(!m.year)return toast('Choisissez une année.');
+  const dupIdx=findMemberIndexByKey(m,null);
+  if(dupIdx>=0){
+    members[dupIdx]=Object.assign({},members[dupIdx],m,{id:members[dupIdx].id});
+    save();
+    clearCreateForm();
+    editingId=null;
+    toast('Fiche existante mise à jour.');
+    next(statusVal==='published'?'directory':'members');
+    return;
+  }
+  m.id=makeId();
+  members.push(m);
+  save();
+  clearCreateForm();
+  editingId=null;
+  toast(statusVal==='published'?'Fiche enregistrée et publiée.':'Brouillon enregistré.');
+  next(statusVal==='published'?'directory':'members');
+}
+
+function saveCreateDraft(){createMember('pending')}
+
+function clearCreateForm(){
+  ['c_firstName','c_lastName','c_phone','c_email','c_boat','c_harbor','c_bio','c_photo','c_year'].forEach(i=>$(i).value='');
+  document.querySelectorAll('input[name=cotisation],input[name=licence]').forEach(r=>r.checked=false);
+  ['c_showPhone','c_showEmail','c_showBoat','c_showHarbor'].forEach(i=>$(i).checked=false);
+  $('c_showPhoto').checked=true;
+  $('c_photoPreview').style.display='none';
+  $('c_photoFile').value='';
+}
+
+function editMemberById(id){
+  const idx=findMemberIndexById(id);
+  if(idx<0)return;
+  const m=members[idx];
+  $('c_firstName').value=m.firstName||'';
+  $('c_lastName').value=m.lastName||'';
+  $('c_phone').value=m.phone||'';
+  $('c_email').value=m.email||'';
+  $('c_boat').value=m.boat||'';
+  $('c_harbor').value=m.harbor||'';
+  $('c_bio').value=m.bio||'';
+  $('c_photo').value=m.photo||'';
+  if(m.photo&&safeImgSrc(m.photo)){$('c_photoPreview').src=safeImgSrc(m.photo);$('c_photoPreview').style.display='block'}
+  else{$('c_photoPreview').style.display='none'}
+  $('c_showPhoto').checked=!!(m.visibility&&m.visibility.photo);
+  $('c_showPhone').checked=!!(m.visibility&&m.visibility.phone);
+  $('c_showEmail').checked=!!(m.visibility&&m.visibility.email);
+  $('c_showBoat').checked=!!(m.visibility&&m.visibility.boat);
+  $('c_showHarbor').checked=!!(m.visibility&&m.visibility.harbor);
+  document.querySelectorAll('input[name=cotisation]').forEach(r=>r.checked=(r.value===(m.cotisation||'')));
+  document.querySelectorAll('input[name=licence]').forEach(r=>r.checked=(r.value===(m.licence||'')));
+  fillYearOptions(m.year||String(new Date().getFullYear()));
+  editingId=m.id;
+  toast('Fiche ouverte pour modification.');
+  next('create');
+}
+
+function saveEditedMember(publishNow=false){
+  const idx=findMemberIndexById(editingId);
+  if(idx<0)return;
+  const m=members[idx];
+  const updated=collectCreateForm(publishNow?'published':m.status);
+  if(!updated.firstName&&!updated.lastName)return toast('Indiquez au moins le prénom ou le nom.');
+  members[idx]=Object.assign({},m,updated,{id:m.id});
+  save();
+  editingId=null;
+  clearCreateForm();
+  toast(publishNow?'Fiche modifiée et publiée.':'Fiche modifiée.');
+  next(publishNow?'directory':'members');
+}
+
+const YK='ycl_bureau_years';
+let years=JSON.parse(localStorage.getItem(YK)||'[]');
+function saveYears(){try{localStorage.setItem(YK,JSON.stringify(years))}catch(e){toast('Impossible d’enregistrer les années.')}}
+function addYear(){const y=$('newYear').value.trim();if(!y)return toast('Indiquez une année.');if(years.includes(y))return toast('Année déjà ajoutée.');years.push(y);years.sort();saveYears();$('newYear').value='';renderYears();toast('Année ajoutée.')}
+function removeYear(i){years.splice(i,1);saveYears();renderYears();toast('Année supprimée.')}
+function renderYears(){$('yearsList').innerHTML=years.length?years.map((y,i)=>`<div class="member"><div><strong>${esc(y)}</strong></div><div style="margin-left:auto"><button class="btn danger" onclick="removeYear(${i})">Supprimer</button></div></div>`).join(''):'<div class="empty">Aucune année ajoutée.</div>'}
+function fillYearOptions(selected){const sel=$('c_year');const keep=selected!==undefined?selected:sel.value;const list=[...new Set([...years,String(new Date().getFullYear())])];sel.innerHTML='<option value="">— Choisir —</option>'+list.map(y=>`<option ${y===keep?'selected':''}>${esc(y)}</option>`).join('')}
+
+function viewMemberById(id){
+  resetDelBtn();
+  const m=members.find(x=>x.id===id);
+  if(!m)return;
+  currentMemberId=m.id;
+  const vis=m.visibility||{};
+  const rows=[
+    ['Téléphone',vis.phone?m.phone:'Non visible'],
+    ['E-mail',vis.email?m.email:'Non visible'],
+    ['Bateau',vis.boat?m.boat:'Non visible'],
+    ['Port d’attache',vis.harbor?m.harbor:'Non visible'],
+    ['Présentation',m.bio||'—'],
+    ['Cotisation',m.cotisation||'—'],
+    ['Licence',m.licence||'—'],
+    ['Année',m.year||'—']
+  ];
+  const photoHtml=safeImgSrc(m.photo)?`<img class="avatar" style="width:72px;height:72px" src="${safeImgSrc(m.photo)}" alt="">`:'';
+  $('memberDetail').innerHTML=`<div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">${photoHtml}<div><h2 style="margin:0">${esc(m.firstName)} ${esc(m.lastName)}</h2><div class="meta">${m.status==='published'?'Publié':'En attente'}</div></div></div><div class="grid">${rows.map(([k,v])=>`<div><label>${esc(k)}</label><div>${esc(v)}</div></div>`).join('')}</div>`;
+  next('member');
+}
+
+function contactEmail(m){const e=String(m?.email||'').trim();return /^[^\s,;?&#@]+@[^\s,;?&#@]+\.[^\s,;?&#@]+$/.test(e)?e:''}
+function contactOne(mode){
+  const m=members.find(x=>x.id===currentMemberId);
+  if(!m)return toast('Ouvrez une fiche membre.');
+  if(mode==='mail'){const e=contactEmail(m);if(!e)return toast('Aucune adresse e-mail valide.');location.href='mailto:'+encodeURIComponent(e);return}
+  const n=String(m.phone||'').replace(/[\s().-]/g,'');
+  if(!/^\+?\d{4,15}$/.test(n))return toast('Aucun numéro de téléphone valide.');
+  location.href=mode+':'+n;
+}
+
+function mailSelected(){
+  const ids=selectedMemberIds.size?[...selectedMemberIds]:[...document.querySelectorAll('.sel:checked')].map(x=>x.dataset.id);
+  const chosen=ids.map(id=>members.find(m=>m.id===id)).filter(Boolean);
+  if(!chosen.length)return toast('Cochez au moins une fiche.');
+  const valid=chosen.map(contactEmail).filter(Boolean);
+  if(!valid.length)return toast('Aucune adresse e-mail valide dans la sélection.');
+  if(valid.length<chosen.length&&!confirm('Certaines fiches n’ont pas d’adresse e-mail valide. Continuer sans elles ?'))return;
+  location.href='mailto:?bcc='+[...new Set(valid)].map(encodeURIComponent).join(',');
+}
+
+let delTimer=null;
+function resetDelBtn(){clearTimeout(delTimer);const d=$('delBtn');if(d){d.textContent='🗑️ Supprimer';d.dataset.ask=''}}
+function deleteCurrentMember(){
+  if(!currentMemberId)return toast('Ouvrez une fiche membre.');
+  const d=$('delBtn');
+  if(d.dataset.ask!=='1'){d.dataset.ask='1';d.textContent='⚠️ Confirmer la suppression';delTimer=setTimeout(resetDelBtn,5000);return}
+  resetDelBtn();
+  removeMemberById(currentMemberId);
+  next('directory');
+}
+
+function editCurrentMember(){if(currentMemberId)editMemberById(currentMemberId)}
+
+let licenceFilter='';let cotisationFilter='';
+function yearOptions(sel){return '<option value="">Toutes les années</option>'+years.map(y=>`<option ${y===sel?'selected':''}>${esc(y)}</option>`).join('')}
+
+function renderLicences(){
+  $('licenceYear').innerHTML=yearOptions($('licenceYear').value);
+  const y=$('licenceYear').value;
+  const list=members.filter(m=>(!y||m.year===y)&&(!licenceFilter||m.licence===licenceFilter));
+  $('licenceList').innerHTML=list.length?list.map(m=>{
+    const id=esc(m.id);
+    const ok=m.licence==='Payée';
+    return `<div class="member status-row ${ok?'row-ok':'row-no'}"><div class="status-main"><strong>${esc(m.firstName)} ${esc(m.lastName)}</strong><div class="meta">Année : ${esc(m.year||'—')}</div></div><label class="status-toggle ${ok?'on':'off'}"><input type="checkbox" ${ok?'checked':''} onchange="setLicenceById('${id}',this.checked?'Payée':'Non payée')"><span class="status-icon">${ok?'✅':'❌'}</span><span class="status-text">${ok?'Payée':'Non payée'}</span></label><button class="btn ghost" onclick="viewMemberById('${id}')">👁️</button></div>`;
+  }).join(''):'<div class="empty">Aucun membre pour ce filtre.</div>';
+}
+
+function setLicenceById(id,v){const m=members.find(x=>x.id===id);if(!m)return;m.licence=v;m.year=m.year||String(new Date().getFullYear());save();renderLicences();toast('Licence enregistrée : '+v)}
+
+function renderCotisations(){
+  $('cotisationYear').innerHTML=yearOptions($('cotisationYear').value);
+  const y=$('cotisationYear').value;
+  const list=members.filter(m=>(!y||m.year===y)&&(!cotisationFilter||m.cotisation===cotisationFilter));
+  $('cotisationList').innerHTML=list.length?list.map(m=>{
+    const id=esc(m.id);
+    const ok=m.cotisation==='Payée';
+    return `<div class="member status-row ${ok?'row-ok':'row-no'}"><div class="status-main"><strong>${esc(m.firstName)} ${esc(m.lastName)}</strong><div class="meta">Année : ${esc(m.year||'—')}</div></div><label class="status-toggle ${ok?'on':'off'}"><input type="checkbox" ${ok?'checked':''} onchange="setCotisationById('${id}',this.checked?'Payée':'Non payée')"><span class="status-icon">${ok?'✅':'❌'}</span><span class="status-text">${ok?'Payée':'Non payée'}</span></label><button class="btn ghost" onclick="viewMemberById('${id}')">👁️</button></div>`;
+  }).join(''):'<div class="empty">Aucun membre pour ce filtre.</div>';
+}
+
+function setCotisationById(id,v){const m=members.find(x=>x.id===id);if(!m)return;m.cotisation=v;m.year=m.year||String(new Date().getFullYear());save();renderCotisations();toast('Cotisation enregistrée : '+v)}
+function filterLicences(v){licenceFilter=v;renderLicences()}
+function filterCotisations(v){cotisationFilter=v;renderCotisations()}
+
+function renderMsgPreview(){
+  const sel=$('msgMember');
+  const prev=sel.value;
+  sel.innerHTML='<option value="">— Choisir un membre —</option>'+members.map(m=>`<option value="${esc(m.id)}" ${m.id===prev?'selected':''}>${esc(m.firstName)} ${esc(m.lastName)}</option>`).join('');
+}
+
+function contactSelected(mode){
+  const id=$('msgMember').value;
+  if(!id)return toast('Choisissez un membre.');
+  currentMemberId=id;
+  contactOne(mode);
+}
+
+function render(){updateStorageBadges();renderMembers();renderDirectory();renderYears();renderLicences();renderCotisations();renderMsgPreview();fillYearOptions()}
+render();
+
+document.getElementById('createSaveBtn').addEventListener('click',()=>{try{editingId!==null?saveEditedMember(false):createMember('published')}catch(e){console.error(e)}});
+document.getElementById('validateBtn').addEventListener('click',()=>{try{validateCurrentMember()}catch(e){console.error(e)}});
+document.getElementById('backMembersBtn').addEventListener('click',()=>{editingId=null;next('members')});
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>
